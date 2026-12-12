@@ -5,6 +5,7 @@ const nextConfig = {
 
   // Conduit POS — routing público
   //   /        → landing de marketing (public/landing.html)
+  //   /lealtad → página de Conduit Lealtad (public/lealtad.html)
   //   /login   → login del POS (cajeros y admins)
   //   /pos     → operación de venta (heredado de Julia, requiere session)
   //   /dashboard etc → admin (requiere session)
@@ -16,6 +17,7 @@ const nextConfig = {
       { source: '/', destination: '/landing.html' },
       { source: '/en', destination: '/en/index.html' },
       { source: '/en/', destination: '/en/index.html' },
+      { source: '/lealtad', destination: '/lealtad.html' },
     ]
   },
 }

@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#D7461C">
+  <link rel="canonical" href="https://conduitgt.net/lealtad">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon-tomato.svg">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
+  <link rel="mask-icon" href="/favicon.svg" color="#D7461C">
+
+  <title>Conduit Lealtad — La tarjeta de sellos de tu negocio en Apple y Google Wallet</title>
+  <meta name="description" content="Tu programa de lealtad en Apple Wallet y Google Wallet, con tu marca. Tus clientes se inscriben con un QR, sin bajar ninguna app. Q750 al mes, IVA incluido.">
+
+  <meta property="og:title" content="Conduit Lealtad — La tarjeta de sellos de tu negocio, en el teléfono de tu cliente">
+  <meta property="og:description" content="Tarjeta de sellos en Apple Wallet y Google Wallet, con tu marca. Sin app. La montamos nosotros.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_GT">
+  <meta property="og:url" content="https://conduitgt.net/lealtad">
+  <meta property="og:site_name" content="Conduit">
+  <meta property="og:image" content="https://conduitgt.net/img/lealtad/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tarjetas de sellos de Julia Bakery y Rey de Corazones en el teléfono">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://conduitgt.net/img/lealtad/og.jpg">
+
+  <!-- Fonts: Cabinet Grotesk (display) + Switzer (body) + JetBrains Mono -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,600,700,800,900&f[]=switzer@300,400,500,600,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Estilos del sitio: copia de los de landing.html, para que las dos páginas
+       sean el mismo sitio. Si cambian allá, copiarlos aquí también. Lo propio
+       de esta página está en el bloque LEALTAD, más abajo. -->
+  <style>
+    /* ════════════════════════════════════════════════════════════
+       CONDUIT POS · LANDING · v0.1
+       Design tokens extraídos de brand/tokens.css
+       Aplicando: design-taste-frontend + high-end-visual-design
+       ════════════════════════════════════════════════════════════ */
+
+    :root {
+      --primary: #D7461C;
+      --primary-hover: #BB3815;
+      --primary-deep: #A3340F;
+      --primary-soft: #FCE4DB;
+      --cream: #FBF7F0;
+      --cream-deep: #F4EEE3;
+      --cream-darker: #E8E0D1;
+      --paper-line: #DDD3C1;
+      --espresso: #1F1411;
+      --ink: #3A2A22;
+      --ink-soft: #6E5C52;
+      --ink-mute: #9C8A7E;
+      --success: #38754D;
+      --warning: #C8851B;
+
+      --font-display: 'Cabinet Grotesk', 'Helvetica Neue', system-ui, sans-serif;
+      --font-body: 'Switzer', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+      --ease-quick: cubic-bezier(0.32, 0.72, 0, 1);
+      --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+
+      --shadow-sm: 0 2px 8px rgba(31, 20, 17, 0.06);
+      --shadow-md: 0 8px 32px rgba(31, 20, 17, 0.08), 0 2px 6px rgba(31, 20, 17, 0.04);
+      --shadow-lg: 0 24px 64px rgba(31, 20, 17, 0.12), 0 6px 14px rgba(31, 20, 17, 0.06);
+      --shadow-brand: 0 12px 32px rgba(215, 70, 28, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--espresso);
+      line-height: 1.5;
+      font-feature-settings: 'kern' 1, 'ss01' 1;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* ─────────────────────────────────────────────────────────
+       LAYOUT PRIMITIVES
+       ───────────────────────────────────────────────────────── */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+    .container-narrow { max-width: 960px; margin: 0 auto; padding: 0 32px; }
+    .section { padding: 120px 0; }
+    .section-tight { padding: 80px 0; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    .eyebrow::before {
+      content: ''; display: inline-block;
+      width: 24px; height: 1px; background: var(--primary);
+      vertical-align: middle; margin-right: 12px;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       FLOATING NAV — backdrop blur, scroll aware
+       ════════════════════════════════════════════════════════════ */
+    .nav {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      z-index: 100; width: calc(100% - 32px); max-width: 1180px;
+      background: rgba(251, 247, 240, 0.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 1px solid rgba(31, 20, 17, 0.06);
+      border-radius: 18px;
+      padding: 12px 20px 12px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: box-shadow 0.3s var(--ease-quick),
+                  background 0.3s var(--ease-quick);
+    }
+    .nav.scrolled {
+      box-shadow: var(--shadow-md);
+      background: rgba(251, 247, 240, 0.92);
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-display); font-weight: 700; font-size: 19px;
+      color: var(--espresso); text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .nav-brand svg { width: 24px; height: 24px; color: var(--primary); }
+    .nav-links {
+      display: flex; gap: 32px; align-items: center;
+    }
+    .nav-links a {
+      font-size: 14px; font-weight: 500; color: var(--ink);
+      text-decoration: none; transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--espresso); }
+    .nav-cta {
+      background: var(--espresso); color: var(--cream) !important;
+      padding: 9px 18px; border-radius: 10px; font-weight: 600 !important;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--ink); transform: translateY(-1px); }
+    .nav-lang {
+      font-family: var(--font-mono); font-size: 11px;
+      font-weight: 600 !important; letter-spacing: 0.1em;
+      color: var(--ink-soft) !important; text-decoration: none;
+      padding: 8px 10px; border: 1px solid var(--paper-line);
+      border-radius: 8px; transition: all 0.15s;
+    }
+    .nav-lang:hover { color: var(--espresso) !important; border-color: var(--ink-soft); }
+    .nav-hamburger { display: none; }
+
+    /* ════════════════════════════════════════════════════════════
+       HERO — asymmetric, massive display type
+       ════════════════════════════════════════════════════════════ */
+    .hero {
+      padding: 160px 0 100px;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px;
+      background: var(--primary-soft);
+      color: var(--primary-deep);
+      border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+      margin-bottom: 32px;
+      font-family: var(--font-body);
+    }
+    .hero-tag .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--primary);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(56px, 8.5vw, 104px);
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+      color: var(--espresso);
+      margin-bottom: 36px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--primary);
+    }
+    .hero h1 .quiet {
+      color: var(--ink-soft);
+      font-weight: 400;
+      font-size: 0.45em;
+      letter-spacing: -0.015em;
+      display: block;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .hero p.lead {
+      font-size: 20px; line-height: 1.45;
+      color: var(--ink-soft);
+      max-width: 480px;
+      margin-bottom: 44px;
+    }
+    .hero-cta {
+      display: flex; gap: 20px; align-items: center;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 28px; border-radius: 12px;
+      font-weight: 600; font-size: 15px;
+      text-decoration: none; border: none;
+      transition: all 0.2s var(--ease-quick);
+      font-family: var(--font-body);
+    }
+    .btn-primary {
+      background: var(--primary); color: var(--cream);
+      box-shadow: var(--shadow-brand);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(215, 70, 28, 0.32);
+    }
+    .btn-ghost {
+      color: var(--espresso);
+      border-bottom: 1.5px solid var(--paper-line);
+      padding: 4px 0 6px; border-radius: 0;
+    }
+    .btn-ghost:hover { border-color: var(--espresso); }
+    .btn-ghost::after { content: '→'; margin-left: 2px; transition: transform 0.2s; }
+    .btn-ghost:hover::after { transform: translateX(4px); }
+
+    /* HERO STAGE — POS photo */
+    .hero-stage {
+      position: relative;
+      aspect-ratio: 4/5;
+      max-height: 680px;
+      overflow: hidden;
+      border-radius: 24px;
+      background: #050505;
+    }
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-stage .surface {
+      position: absolute; inset: 0;
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse 80% 60% at 30% 25%, rgba(251, 247, 240, 0.18) 0%, transparent 60%),
+        linear-gradient(140deg, #D7461C 0%, #BB3815 50%, #6E2A0E 100%);
+      overflow: hidden;
+    }
+    .hero-stage .surface::after {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 50% 50%, transparent 40%, rgba(31, 20, 17, 0.18) 100%);
+    }
+    /* Device frame */
+    .hero-stage .device {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -54%) rotate(-3deg);
+      width: 78%;
+      background: var(--espresso);
+      border-radius: 28px;
+      padding: 16px;
+      box-shadow:
+        0 40px 100px rgba(31, 0, 0, 0.45),
+        0 10px 24px rgba(31, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .hero-stage .device-screen {
+      background: var(--cream);
+      border-radius: 14px;
+      aspect-ratio: 9/14;
+      padding: 24px 18px;
+      display: flex; flex-direction: column; gap: 14px;
+      overflow: hidden;
+    }
+    .hero-stage .device-screen .row1 {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 9px;
+      color: var(--ink-mute);
+      letter-spacing: 0.08em;
+    }
+    .hero-stage .device-screen .row1 .chip {
+      padding: 3px 8px; background: var(--success); color: white;
+      border-radius: 999px; font-weight: 600; font-size: 8px;
+    }
+    .hero-stage .device-screen h4 {
+      font-family: var(--font-display); font-size: 18px;
+      color: var(--espresso); letter-spacing: -0.01em;
+    }
+    .hero-stage .device-screen .cart-line {
+      display: flex; justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--cream-deep);
+      font-size: 11px;
+    }
+    .hero-stage .device-screen .cart-line strong { color: var(--espresso); }
+    .hero-stage .device-screen .cart-line span {
+      font-family: var(--font-mono); color: var(--ink-soft); font-size: 11px;
+    }
+    .hero-stage .device-screen .total {
+      margin-top: auto; padding-top: 12px;
+      border-top: 2px solid var(--espresso);
+      display: flex; justify-content: space-between; align-items: baseline;
+    }
+    .hero-stage .device-screen .total strong {
+      font-family: var(--font-display); font-size: 24px;
+      color: var(--espresso); font-weight: 700;
+    }
+    .hero-stage .device-screen .total span {
+      font-family: var(--font-mono); font-weight: 700; font-size: 22px;
+      color: var(--primary);
+    }
+    .hero-stage .device-screen .pay-btn {
+      background: var(--primary); color: var(--cream);
+      padding: 13px; border-radius: 10px;
+      font-weight: 700; text-align: center;
+      font-size: 13px; letter-spacing: 0.01em;
+      box-shadow: 0 4px 12px rgba(215, 70, 28, 0.4);
+    }
+    /* Floating receipt over device */
+    .hero-stage .receipt {
+      position: absolute; right: -32px; bottom: 16%;
+      width: 160px; padding: 16px 14px;
+      background: var(--cream);
+      transform: rotate(7deg);
+      box-shadow: 0 30px 60px rgba(31, 0, 0, 0.35);
+      font-family: var(--font-mono); font-size: 9px;
+      line-height: 1.5; color: var(--espresso);
+    }
+    .hero-stage .receipt .r-head {
+      text-align: center; padding-bottom: 8px;
+      border-bottom: 1px dashed var(--ink); margin-bottom: 8px;
+    }
+    .hero-stage .receipt .r-head svg {
+      width: 22px; height: 22px; color: var(--espresso); margin-bottom: 3px;
+    }
+    .hero-stage .receipt .r-head strong { font-size: 10px; }
+    .hero-stage .receipt .r-row {
+      display: flex; justify-content: space-between; padding: 1px 0;
+    }
+    .hero-stage .receipt .r-total {
+      display: flex; justify-content: space-between;
+      padding-top: 6px; margin-top: 4px;
+      border-top: 1px solid var(--espresso);
+      font-weight: 700; font-size: 10px;
+    }
+    .hero-stage .meta-label {
+      position: absolute; bottom: 24px; left: 24px;
+      color: rgba(251, 247, 240, 0.7);
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 0.1em; z-index: 5;
+    }
+
+    /* Hero footer · live badge */
+    .hero-pulse {
+      margin-top: 64px;
+      display: flex; align-items: center; gap: 14px;
+      color: var(--ink-soft); font-size: 13px;
+    }
+    .hero-pulse strong { color: var(--espresso); font-weight: 600; }
+    .hero-pulse .live-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--success); margin-right: 8px;
+      box-shadow: 0 0 0 4px rgba(56, 117, 77, 0.18);
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       CLIENT STRIP
+       ════════════════════════════════════════════════════════════ */
+    .clients {
+      padding: 56px 0 64px;
+      background: var(--cream);
+      border-top: 1px solid var(--paper-line);
+    }
+    .clients .container {
+      display: flex; flex-direction: column; align-items: center; gap: 32px;
+    }
+    .clients .label {
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .clients .names {
+      display: flex; gap: 56px; align-items: center; flex-wrap: wrap;
+      justify-content: center;
+      font-family: var(--font-display); font-style: italic; font-weight: 500;
+      font-size: 26px; color: var(--ink);
+    }
+    .clients .names .client-logo {
+      display: inline-block;
+      transition: transform 0.25s var(--ease-quick), opacity 0.25s;
+      opacity: 0.85;
+    }
+    .clients .names .client-logo:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+    .clients .names .client-logo img {
+      height: 96px;
+      width: auto;
+      display: block;
+    }
+    .clients .names span {
+      color: var(--primary); opacity: 1;
+      font-style: normal; font-weight: 600;
+      font-size: 14px; padding: 8px 16px;
+      border: 1.5px dashed var(--primary); border-radius: 999px;
+      letter-spacing: 0.02em;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       PAIN SECTION — alternating stripes
+       ════════════════════════════════════════════════════════════ */
+    .pain {
+      background: var(--cream-deep);
+      padding: 120px 0;
+    }
+    .pain-header {
+      max-width: 720px; margin-bottom: 88px;
+    }
+    .pain-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 62px);
+      line-height: 1.02; letter-spacing: -0.025em;
+      color: var(--espresso); font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .pain-header p {
+      font-size: 20px; line-height: 1.45; color: var(--ink-soft);
+      max-width: 580px;
+    }
+    .pain-stripes {
+      display: flex; flex-direction: column; gap: 64px;
+    }
+    .pain-stripe {
+      display: grid;
+      grid-template-columns: 80px 1fr 1.4fr;
+      gap: 40px;
+      align-items: start;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--paper-line);
+    }
+    .pain-stripe:last-child { border-bottom: none; }
+    .pain-stripe .num {
+      font-family: var(--font-mono); font-size: 13px;
+      color: var(--ink-mute); letter-spacing: 0.1em;
+      padding-top: 8px;
+    }
+    .pain-stripe h3 {
+      font-family: var(--font-display); font-size: 32px;
+      line-height: 1.1; letter-spacing: -0.02em;
+      color: var(--espresso); font-weight: 600;
+    }
+    .pain-stripe p {
+      font-size: 17px; line-height: 1.55; color: var(--ink-soft);
+      max-width: 540px;
+    }
+    .pain-stripe p strong {
+      color: var(--espresso); font-weight: 600;
+      box-shadow: inset 0 -7px 0 rgba(215, 70, 28, 0.18);
+      padding: 0 2px;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       FEATURES BENTO — asymmetric grid
+       ════════════════════════════════════════════════════════════ */
+    .features {
+      padding: 120px 0;
+      background: var(--cream);
+    }
+    .features-header {
+      max-width: 760px; margin-bottom: 64px;
+    }
+    .features-header h2 {
+      font-family: var(--font-display); font-size: clamp(36px, 5vw, 62px);
+      line-height: 1.02; letter-spacing: -0.025em;
+      color: var(--espresso); font-weight: 700; margin-bottom: 20px;
+    }
+    .features-header p {
+      font-size: 19px; line-height: 1.45; color: var(--ink-soft);
+    }
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-auto-rows: minmax(200px, auto);
+      gap: 20px;
+    }
+    .bento-tile {
+      background: var(--cream-deep);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      gap: 24px;
+      border: 1px solid var(--cream-darker);
+      transition: transform 0.3s var(--ease-quick),
+                  box-shadow 0.3s var(--ease-quick);
+      overflow: hidden;
+      position: relative;
+    }
+    .bento-tile:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .bento-tile.dark {
+      background: var(--espresso);
+      color: var(--cream);
+      border-color: var(--espresso);
+    }
+    .bento-tile.dark p { color: rgba(251, 247, 240, 0.7); }
+    .bento-tile.primary {
+      background: var(--primary);
+      color: var(--cream);
+      border-color: var(--primary);
+    }
+    .bento-tile.primary p { color: rgba(251, 247, 240, 0.85); }
+
+    .bento-tile .tile-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--cream);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--primary);
+    }
+    .bento-tile.dark .tile-icon, .bento-tile.primary .tile-icon {
+      background: rgba(255,255,255,0.1); color: var(--cream);
+    }
+    .bento-tile .tile-icon svg {
+      width: 22px; height: 22px;
+      stroke-width: 1.5;
+      fill: none; stroke: currentColor;
+    }
+    .bento-tile h3 {
+      font-family: var(--font-display); font-size: 24px;
+      line-height: 1.1; letter-spacing: -0.015em; font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .bento-tile p {
+      font-size: 14px; line-height: 1.55; color: var(--ink-soft);
+    }
+    .bento-tile .tile-detail {
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 0.05em;
+      color: var(--ink-mute);
+      padding-top: 16px;
+      border-top: 1px solid var(--cream-darker);
+    }
+    .bento-tile.dark .tile-detail, .bento-tile.primary .tile-detail {
+      border-color: rgba(255,255,255,0.15);
+      color: rgba(251, 247, 240, 0.6);
+    }
+
+    /* Bento tiles con foto de fondo */
+    .bento-tile.with-photo {
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+      min-height: 320px;
+    }
+    .bento-tile.with-photo > img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .bento-tile.with-photo .tile-overlay {
+      position: relative; z-index: 1;
+      margin-top: auto;
+      padding: 24px;
+      background: linear-gradient(to top, rgba(31, 20, 17, 0.92) 0%, rgba(31, 20, 17, 0.7) 70%, transparent 100%);
+      color: var(--cream);
+    }
+    .bento-tile.with-photo .tile-overlay h3 {
+      font-family: var(--font-display); font-size: 22px;
+      font-weight: 600; letter-spacing: -0.01em;
+      margin-bottom: 6px; line-height: 1.15;
+    }
+    .bento-tile.with-photo .tile-overlay p {
+      font-size: 13px; color: rgba(251, 247, 240, 0.78);
+      line-height: 1.5;
+    }
+    .bento-tile.with-photo:hover > img {
+      transform: scale(1.04);
+    }
+    .bento-tile.with-photo > img {
+      transition: transform 0.4s var(--ease-smooth);
+    }
+
+    /* Bento layout assignments */
+    .bento-tile.span-4 { grid-column: span 4; }
+    .bento-tile.span-3 { grid-column: span 3; }
+    .bento-tile.span-2 { grid-column: span 2; }
+    .bento-tile.tall  { grid-row: span 2; }
+
+    /* Featured tile — POS preview */
+    .bento-tile.pos-preview {
+      background: var(--espresso);
+      color: var(--cream);
+      padding: 32px 32px 0;
+      border-color: var(--espresso);
+      grid-column: span 4; grid-row: span 2;
+      gap: 24px;
+    }
+    .bento-tile.pos-preview .text { display: flex; flex-direction: column; gap: 16px; }
+    .bento-tile.pos-preview h3 {
+      font-size: 36px;
+      line-height: 1.05;
+    }
+    .bento-tile.pos-preview p { color: rgba(251, 247, 240, 0.75); font-size: 15px; }
+    .bento-tile.pos-preview .pos-mock {
+      flex: 1; margin: 0 -32px -1px;
+      border-radius: 0;
+      background: var(--cream);
+      padding: 16px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      color: var(--espresso);
+    }
+    .bento-tile.pos-preview .pos-mock .pos-card {
+      background: var(--cream-deep); border-radius: 10px;
+      padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .bento-tile.pos-preview .pos-mock .pos-card .ico {
+      font-size: 24px;
+    }
+    .bento-tile.pos-preview .pos-mock .pos-card .name {
+      font-size: 11px; font-weight: 600;
+    }
+    .bento-tile.pos-preview .pos-mock .pos-card .pp {
+      font-family: var(--font-mono); font-size: 12px; color: var(--primary); font-weight: 600;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       CUSTOMER STORY — Julia Bakery
+       ════════════════════════════════════════════════════════════ */
+    .story {
+      padding: 120px 0;
+      background: var(--espresso);
+      color: var(--cream);
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .story-visual {
+      aspect-ratio: 4/5;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      background: var(--espresso);
+    }
+    .story-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .story-visual::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.3) 40%, transparent 100%);
+      pointer-events: none;
+    }
+    .story-visual .quote {
+      position: absolute; bottom: 32px; left: 32px; right: 32px;
+      font-family: var(--font-display);
+      font-size: 24px; line-height: 1.2;
+      color: var(--cream);
+      font-weight: 500;
+      font-style: italic;
+      letter-spacing: -0.01em;
+    }
+    .story-visual .quote .quoter {
+      display: block; margin-top: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px; letter-spacing: 0.1em;
+      color: rgba(251, 247, 240, 0.5); font-style: normal;
+    }
+
+    .story-content .eyebrow { color: var(--primary); }
+    .story-content h2 {
+      font-family: var(--font-display); font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.02; letter-spacing: -0.025em;
+      color: var(--cream); font-weight: 700;
+      margin-bottom: 24px;
+    }
+    .story-content > p {
+      font-size: 17px; line-height: 1.55;
+      color: rgba(251, 247, 240, 0.7);
+      margin-bottom: 40px;
+      max-width: 520px;
+    }
+    .story-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+      margin-bottom: 40px;
+    }
+    .story-stat {
+      padding-top: 24px;
+      border-top: 1px solid rgba(251, 247, 240, 0.15);
+    }
+    .story-stat .num {
+      font-family: var(--font-display);
+      font-size: 56px; font-weight: 700;
+      line-height: 1; letter-spacing: -0.03em;
+      color: var(--cream);
+      margin-bottom: 8px;
+      font-feature-settings: 'tnum', 'ss01';
+    }
+    .story-stat .num em {
+      color: var(--primary); font-style: normal;
+    }
+    .story-stat .label {
+      font-size: 13px; color: rgba(251, 247, 240, 0.55);
+      line-height: 1.4;
+    }
+    .story-content .read-more {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--primary); text-decoration: none;
+      font-weight: 600; font-size: 14px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid var(--primary);
+      transition: gap 0.2s;
+    }
+    .story-content .read-more:hover { gap: 14px; }
+
+    /* ════════════════════════════════════════════════════════════
+       HARDWARE
+       ════════════════════════════════════════════════════════════ */
+    .hardware {
+      padding: 120px 0;
+      background: var(--cream);
+    }
+    .hardware-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center;
+    }
+    .hardware-content h2 {
+      font-family: var(--font-display); font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.02; letter-spacing: -0.025em;
+      color: var(--espresso); font-weight: 700;
+      margin-bottom: 24px;
+    }
+    .hardware-content > p {
+      font-size: 18px; line-height: 1.5; color: var(--ink-soft);
+      margin-bottom: 40px;
+    }
+    .hardware-list { display: flex; flex-direction: column; gap: 16px; }
+    .hardware-item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 16px 20px;
+      background: var(--cream-deep);
+      border-radius: 14px;
+      border: 1px solid var(--cream-darker);
+    }
+    .hardware-item .ico {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--primary-soft);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--primary); font-family: var(--font-display);
+      font-weight: 700; font-size: 13px;
+      flex-shrink: 0;
+    }
+    .hardware-item .info { flex: 1; }
+    .hardware-item .info .name {
+      font-weight: 600; color: var(--espresso); font-size: 15px;
+      margin-bottom: 2px;
+    }
+    .hardware-item .info .desc {
+      font-size: 13px; color: var(--ink-soft);
+    }
+    .hardware-item .badge {
+      font-family: var(--font-mono); font-size: 10px;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--success); color: var(--cream);
+      font-weight: 600; letter-spacing: 0.05em;
+    }
+    .hardware-visual {
+      aspect-ratio: 4/5;
+      border-radius: 24px;
+      position: relative; overflow: hidden;
+      background: var(--espresso);
+    }
+    .hardware-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hw-stack {
+      position: relative; width: 60%; aspect-ratio: 3/4;
+    }
+    .hw-device {
+      position: absolute;
+      background: var(--espresso);
+      border-radius: 18px; padding: 8px;
+      box-shadow: 0 20px 40px rgba(31, 0, 0, 0.25);
+    }
+    .hw-device .screen {
+      background: var(--cream);
+      border-radius: 8px; aspect-ratio: 9/14;
+      padding: 12px 8px;
+      font-family: var(--font-display); font-weight: 700; font-size: 9px;
+      color: var(--espresso);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .hw-device .screen .pill {
+      background: var(--primary); color: var(--cream);
+      padding: 6px; border-radius: 6px; text-align: center;
+      margin-top: auto;
+      font-family: var(--font-body); font-size: 9px;
+    }
+    .hw-device.k2 { top: 0; right: 0; width: 60%; transform: rotate(6deg); z-index: 2; }
+    .hw-device.ipad {
+      bottom: 0; left: 0; width: 75%;
+      transform: rotate(-4deg);
+      padding: 12px;
+    }
+    .hw-device.ipad .screen { aspect-ratio: 4/3; }
+
+    /* ════════════════════════════════════════════════════════════
+       PRICING
+       ════════════════════════════════════════════════════════════ */
+    .pricing {
+      padding: 120px 0 100px;
+      background: var(--cream-deep);
+    }
+    .pricing-head {
+      text-align: center; max-width: 640px; margin: 0 auto 64px;
+    }
+    .pricing-head h2 {
+      font-family: var(--font-display); font-size: clamp(36px, 5vw, 62px);
+      line-height: 1.02; letter-spacing: -0.025em;
+      color: var(--espresso); font-weight: 700; margin-bottom: 16px;
+    }
+    .pricing-head p {
+      font-size: 18px; color: var(--ink-soft);
+    }
+    .pricing-card {
+      max-width: 520px; margin: 0 auto;
+      background: var(--cream);
+      border-radius: 28px;
+      padding: 48px 48px 40px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      border: 1px solid var(--paper-line);
+    }
+    .pricing-card .plan-label {
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--primary); margin-bottom: 16px;
+    }
+    .pricing-card .price {
+      display: flex; align-items: baseline; gap: 6px;
+      margin-bottom: 8px;
+    }
+    .pricing-card .price .amount {
+      font-family: var(--font-display); font-size: 84px;
+      font-weight: 700; line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--espresso);
+      font-feature-settings: 'tnum';
+    }
+    .pricing-card .price .currency {
+      font-family: var(--font-mono); font-size: 24px;
+      color: var(--ink-soft); font-weight: 500;
+    }
+    .pricing-card .period { color: var(--ink-soft); font-size: 15px; margin-bottom: 32px; }
+    .pricing-card .features-list {
+      display: flex; flex-direction: column; gap: 14px;
+      margin-bottom: 36px;
+      list-style: none;
+    }
+    .pricing-card .features-list li {
+      display: flex; align-items: start; gap: 12px;
+      font-size: 15px; color: var(--ink);
+      line-height: 1.45;
+    }
+    .pricing-card .features-list li::before {
+      content: ''; width: 18px; height: 18px;
+      border-radius: 50%; flex-shrink: 0; margin-top: 2px;
+      background: var(--primary-soft);
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23A3340F'><path d='M16.704 5.296a1 1 0 010 1.408l-7 7a1 1 0 01-1.408 0l-3-3a1 1 0 011.408-1.408L9 11.59l6.296-6.294a1 1 0 011.408 0z'/></svg>");
+      background-position: center; background-size: 14px; background-repeat: no-repeat;
+    }
+    .pricing-card .btn { width: 100%; justify-content: center; padding: 18px; font-size: 16px; }
+    .pricing-card .small {
+      text-align: center; margin-top: 16px;
+      font-size: 13px; color: var(--ink-mute);
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       FAQ
+       ════════════════════════════════════════════════════════════ */
+    .faq {
+      padding: 120px 0;
+      background: var(--cream);
+    }
+    .faq-head {
+      max-width: 720px; margin-bottom: 56px;
+    }
+    .faq-head h2 {
+      font-family: var(--font-display); font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.02; letter-spacing: -0.025em;
+      color: var(--espresso); font-weight: 700; margin-bottom: 16px;
+    }
+    .faq-head p {
+      font-size: 18px; color: var(--ink-soft);
+    }
+    .faq-list {
+      max-width: 800px;
+      border-top: 1px solid var(--paper-line);
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--paper-line);
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 32px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 32px;
+      transition: color 0.15s;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary h3 {
+      font-family: var(--font-display); font-size: 22px;
+      color: var(--espresso); font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+    .faq-item summary .toggle {
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--cream-deep);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--espresso);
+      transition: transform 0.25s var(--ease-quick), background 0.15s;
+    }
+    .faq-item[open] summary .toggle {
+      transform: rotate(45deg);
+      background: var(--primary); color: var(--cream);
+    }
+    .faq-item .answer {
+      padding: 0 32px 32px 0;
+      color: var(--ink-soft);
+      font-size: 16px; line-height: 1.55;
+      max-width: 680px;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       FINAL CTA
+       ════════════════════════════════════════════════════════════ */
+    .cta-final {
+      padding: 96px 32px;
+      margin: 0 32px;
+      background: var(--primary);
+      border-radius: 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-final::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 30%, rgba(251, 247, 240, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 70%, rgba(31, 0, 0, 0.2) 0%, transparent 60%);
+    }
+    .cta-final::after {
+      content: ''; position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='2' /></filter><rect width='100' height='100' filter='url(%23n)' opacity='0.06'/></svg>");
+    }
+    .cta-final-inner { position: relative; z-index: 1; }
+    .cta-final h2 {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 6vw, 76px);
+      line-height: 0.98; letter-spacing: -0.035em;
+      color: var(--cream); font-weight: 700;
+      max-width: 760px; margin: 0 auto 32px;
+    }
+    .cta-final h2 em { font-style: italic; font-weight: 500; }
+    .cta-final p {
+      font-size: 19px; color: rgba(251, 247, 240, 0.85);
+      max-width: 540px; margin: 0 auto 40px;
+    }
+    .cta-final .cta-row {
+      display: flex; gap: 20px; justify-content: center; align-items: center;
+      flex-wrap: wrap;
+    }
+    .cta-final .btn-primary {
+      background: var(--cream); color: var(--primary-deep);
+      box-shadow: 0 10px 30px rgba(31, 0, 0, 0.25);
+    }
+    .cta-final .btn-primary:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+    .cta-final .btn-ghost {
+      color: var(--cream);
+      border-color: rgba(251, 247, 240, 0.3);
+    }
+    .cta-final .btn-ghost:hover { border-color: var(--cream); }
+
+    /* ════════════════════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════════════════════ */
+    footer {
+      padding: 80px 0 40px;
+      background: var(--cream);
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--paper-line);
+      margin-bottom: 32px;
+    }
+    .footer-brand .nav-brand {
+      font-size: 24px; margin-bottom: 20px; display: inline-flex;
+    }
+    .footer-brand .nav-brand svg { width: 28px; height: 28px; }
+    .footer-brand p {
+      max-width: 320px; font-size: 14px; line-height: 1.5;
+      color: var(--ink-soft);
+    }
+    .footer-col h4 {
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--espresso); margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col a {
+      color: var(--ink-soft); text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-col a:hover { color: var(--espresso); }
+    .footer-base {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--ink-mute);
+    }
+    .footer-base .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--cream-deep); border: 1px solid var(--paper-line);
+      font-family: var(--font-mono);
+    }
+    .footer-base .badge .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--success);
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       RESPONSIVE
+       ════════════════════════════════════════════════════════════ */
+    @media (max-width: 980px) {
+      .container, .container-narrow { padding: 0 20px; }
+      .section { padding: 80px 0; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .hero { padding: 120px 0 80px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero-stage { max-height: 500px; }
+      .hero p.lead { font-size: 18px; }
+      .clients .names { gap: 24px; font-size: 18px; }
+      .pain-stripe { grid-template-columns: 1fr; gap: 16px; }
+      .pain-stripe .num { padding-top: 0; }
+      .bento { grid-template-columns: repeat(2, 1fr); }
+      .bento-tile.span-4, .bento-tile.span-3, .bento-tile.span-2,
+      .bento-tile.pos-preview { grid-column: span 2; }
+      .bento-tile.tall { grid-row: span 1; }
+      .story-grid, .hardware-grid { grid-template-columns: 1fr; gap: 48px; }
+      .story-stats .story-stat .num { font-size: 44px; }
+      .pricing-card { padding: 36px 28px; }
+      .pricing-card .price .amount { font-size: 64px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .footer-brand { grid-column: span 2; }
+      .cta-final { margin: 0 16px; padding: 72px 24px; border-radius: 24px; }
+    }
+
+  </style>
+
+  <style>
+    /* ════════════════════════════════════════════════════════════
+       LEALTAD · lo propio de esta página
+       Las imágenes de /img/lealtad son capturas reales de los
+       programas de Julia Bakery y Rey de Corazones.
+       ════════════════════════════════════════════════════════════ */
+    .nav-movil { display: none; }
+
+    .l-hero h1 { font-size: clamp(44px, 6.4vw, 86px); line-height: 0.96; }
+    .l-hero .hero-cta { flex-wrap: wrap; row-gap: 18px; }
+    .l-hero .hero-cta .btn { white-space: nowrap; }
+    .l-hero-note { margin-top: 28px; font-size: 14px; color: var(--ink-soft); }
+    .l-hero-note strong { color: var(--espresso); font-weight: 600; }
+    .l-phones { position: relative; height: 640px; }
+    .l-phone {
+      position: absolute; width: 270px;
+      background: var(--espresso); border-radius: 42px; padding: 9px;
+      box-shadow: var(--shadow-lg);
+    }
+    .l-phone img { width: 100%; height: auto; border-radius: 34px; }
+    .l-phone.front { left: 2%; top: 0; z-index: 2; }
+    .l-phone.back { right: 12px; top: 70px; z-index: 1; transform: rotate(4deg); }
+
+    .l-head { max-width: 720px; margin-bottom: 56px; }
+    .l-head h2 {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: clamp(34px, 4.6vw, 58px); line-height: 1.02;
+      letter-spacing: -0.025em; color: var(--espresso); margin-bottom: 16px;
+    }
+    .l-head p { font-size: 18px; color: var(--ink-soft); max-width: 580px; }
+
+    .l-pain { padding: 100px 0; background: var(--cream-deep); }
+    .l-pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .l-pain-card {
+      background: var(--cream); border: 1px solid var(--paper-line);
+      border-radius: 22px; padding: 32px;
+    }
+    .l-pain-card .num {
+      font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em;
+      color: var(--primary); margin-bottom: 20px;
+    }
+    .l-pain-card h3 {
+      font-family: var(--font-display); font-size: 24px; line-height: 1.12;
+      letter-spacing: -0.015em; color: var(--espresso); margin-bottom: 12px;
+    }
+    .l-pain-card p { font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+
+    .l-how { padding: 120px 0; }
+    .l-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .l-step .stage {
+      height: 440px; border-radius: 24px; overflow: hidden; margin-bottom: 28px;
+      background: var(--cream-deep); border: 1px solid var(--paper-line);
+      display: flex; justify-content: center; align-items: flex-start;
+    }
+    .l-step .stage img {
+      width: 74%; max-width: 280px; height: auto; margin-top: 40px;
+      border-radius: 28px 28px 0 0; box-shadow: var(--shadow-lg);
+    }
+    .l-step .stage.entera { align-items: center; }
+    .l-step .stage.entera img { margin-top: 0; border-radius: 24px; }
+    .l-step .num {
+      font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em;
+      color: var(--primary); margin-bottom: 12px;
+    }
+    .l-step h3 {
+      font-family: var(--font-display); font-size: 26px; line-height: 1.1;
+      letter-spacing: -0.015em; color: var(--espresso); margin-bottom: 12px;
+    }
+    .l-step p { font-size: 16px; line-height: 1.55; color: var(--ink-soft); }
+
+    .l-features { padding: 120px 0; background: var(--espresso); }
+    .l-features .eyebrow { color: #F0906F; }
+    .l-features .eyebrow::before { background: #F0906F; }
+    .l-features .l-head h2 { color: var(--cream); }
+    .l-features .l-head p { color: rgba(251, 247, 240, 0.66); }
+    .l-feat-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: rgba(251, 247, 240, 0.14);
+      border: 1px solid rgba(251, 247, 240, 0.14);
+      border-radius: 24px; overflow: hidden;
+    }
+    .l-feat { background: var(--espresso); padding: 32px; }
+    .l-feat h3 {
+      font-family: var(--font-display); font-size: 21px; line-height: 1.15;
+      letter-spacing: -0.01em; color: var(--cream); margin-bottom: 10px;
+    }
+    .l-feat p { font-size: 15px; line-height: 1.55; color: rgba(251, 247, 240, 0.68); }
+
+    .l-cases { padding: 120px 0; }
+    .l-case {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
+      background: var(--cream-deep); border: 1px solid var(--paper-line);
+      border-radius: 32px; padding: 48px; margin-bottom: 28px;
+    }
+    .l-case:last-child { margin-bottom: 0; }
+    .l-case.flip .l-case-media { order: 2; }
+    .l-case-media { display: flex; justify-content: center; }
+    .l-case-media img {
+      width: 100%; max-width: 360px; height: auto;
+      border-radius: 28px; box-shadow: var(--shadow-lg);
+    }
+    .l-case .kicker {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--primary); margin-bottom: 14px;
+    }
+    .l-case h3 {
+      font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 42px);
+      line-height: 1.04; letter-spacing: -0.02em; color: var(--espresso);
+      margin-bottom: 14px;
+    }
+    .l-case p { font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
+    .l-facts { list-style: none; display: grid; gap: 12px; margin-top: 24px; }
+    .l-facts li { display: flex; gap: 12px; font-size: 15px; line-height: 1.45; color: var(--ink); }
+    .l-facts li::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--primary); margin-top: 8px; flex-shrink: 0;
+    }
+
+    @media (max-width: 980px) {
+      .nav-movil {
+        display: inline-flex; background: var(--espresso); color: var(--cream);
+        padding: 9px 16px; border-radius: 10px; font-size: 14px; font-weight: 600;
+        text-decoration: none;
+      }
+      .l-phones { height: 500px; width: 100%; max-width: 400px; margin: 0 auto; }
+      .l-phone { width: 210px; border-radius: 34px; padding: 7px; }
+      .l-phone img { border-radius: 27px; }
+      .l-phone.back { top: 54px; right: 10px; }
+      .l-pain, .l-how, .l-features, .l-cases { padding: 80px 0; }
+      .l-pain-grid, .l-steps, .l-feat-grid { grid-template-columns: 1fr; }
+      .l-step .stage { height: 380px; }
+      .l-case { grid-template-columns: 1fr; gap: 32px; padding: 28px; border-radius: 24px; }
+      .l-case.flip .l-case-media { order: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a href="/" class="nav-brand">
+      <svg viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+        <path d="M 95.355 25.355 A 50 50 0 1 0 95.355 94.645 L 84.041 83.331 A 34 34 0 1 1 84.041 36.669 Z"/>
+        <rect x="40" y="52" width="80" height="16" rx="2"/>
+      </svg>
+      Conduit
+    </a>
+    <nav class="nav-links">
+      <a href="#how">Cómo funciona</a>
+      <a href="#features">Qué incluye</a>
+      <a href="#clientes">Clientes</a>
+      <a href="#pricing">Precio</a>
+      <a href="/">Conduit POS</a>
+      <a href="#cta" class="nav-cta">Empezar prueba</a>
+    </nav>
+    <a href="#cta" class="nav-movil">Empezar prueba</a>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero l-hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-tag">
+            <span class="dot"></span>
+            <span>En producción en Julia Bakery y Rey de Corazones</span>
+          </div>
+          <h1>
+            <span class="quiet">Conduit Lealtad</span>
+            La tarjeta de sellos que <em>no se pierde</em>.
+          </h1>
+          <p class="lead">
+            Tu programa de lealtad en Apple Wallet y Google Wallet, con tu marca.
+            Tus clientes se inscriben con un QR, sin bajar ninguna app. Lo montamos nosotros.
+          </p>
+          <div class="hero-cta">
+            <a href="#cta" class="btn btn-primary">Empezar prueba de 30 días</a>
+            <a href="#how" class="btn btn-ghost">Ver cómo funciona</a>
+          </div>
+          <p class="l-hero-note"><strong>Q750 al mes, IVA incluido.</strong> No hay que cambiar de sistema de caja.</p>
+        </div>
+        <div class="l-phones" aria-hidden="true">
+          <div class="l-phone front">
+            <img src="/img/lealtad/julia-inscripcion.webp" alt="" width="780" height="1688">
+          </div>
+          <div class="l-phone back">
+            <img src="/img/lealtad/rey-inscripcion.webp" alt="" width="780" height="1688">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EL PROBLEMA -->
+  <section class="l-pain">
+    <div class="container">
+      <div class="l-head">
+        <div class="eyebrow">Lo que ya probaste</div>
+        <h2>Premiar al cliente que vuelve no debería dar trabajo.</h2>
+      </div>
+      <div class="l-pain-grid">
+        <div class="l-pain-card">
+          <div class="num">01</div>
+          <h3>La tarjeta de cartón se pierde.</h3>
+          <p>Se queda en otra billetera o en la lavadora. Y nunca supiste cómo se llamaba ese cliente ni cuándo cumple años.</p>
+        </div>
+        <div class="l-pain-card">
+          <div class="num">02</div>
+          <h3>Nadie baja una app por un café.</h3>
+          <p>Aquí no hay app ni contraseña. La tarjeta vive en la billetera del teléfono, junto a sus tarjetas de embarque.</p>
+        </div>
+        <div class="l-pain-card">
+          <div class="num">03</div>
+          <h3>Si sellar da trabajo, el cajero no sella.</h3>
+          <p>Se sella en segundos escaneando la factura. Vos ves cuántos sellos se dieron en cada local.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="l-how" id="how">
+    <div class="container">
+      <div class="l-head">
+        <div class="eyebrow">Cómo funciona</div>
+        <h2>Tres pasos. Ninguno es bajar una app.</h2>
+        <p>Las pantallas son las de los programas que ya están funcionando.</p>
+      </div>
+      <div class="l-steps">
+        <div class="l-step">
+          <div class="stage">
+            <img src="/img/lealtad/julia-formulario.webp" alt="Formulario de inscripción del Club del Ángel de Julia Bakery" loading="lazy" width="780" height="1487">
+          </div>
+          <div class="num">01</div>
+          <h3>Se inscribe con un QR.</h3>
+          <p>Tu cliente escanea el cartel del mostrador, deja su nombre y su teléfono y guarda la tarjeta en su Wallet.</p>
+        </div>
+        <div class="l-step">
+          <div class="stage">
+            <img src="/img/lealtad/rey-mostrador.webp" alt="Pantalla del mostrador de Rey de Corazones al dar un sello" loading="lazy" width="780" height="1380">
+          </div>
+          <div class="num">02</div>
+          <h3>Tu personal sella al cobrar.</h3>
+          <p>Desde cualquier celular: escanea la tarjeta del cliente y el QR de la factura. Si tu factura no trae QR, digita el monto.</p>
+        </div>
+        <div class="l-step">
+          <div class="stage entera">
+            <img src="/img/lealtad/rey-wallet.webp" alt="Tarjeta de Rey de Corazones en Apple Wallet con 3 de 8 sellos" loading="lazy" width="822" height="1004">
+          </div>
+          <div class="num">03</div>
+          <h3>La tarjeta se actualiza sola.</h3>
+          <p>El sello aparece en su teléfono. Cuando completa la tarjeta, canjea su premio en caja.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ INCLUYE -->
+  <section class="l-features" id="features">
+    <div class="container">
+      <div class="l-head">
+        <div class="eyebrow">Qué incluye</div>
+        <h2>Todo en un solo precio.</h2>
+        <p>Sin módulos aparte y sin tope de sucursales ni de usuarios.</p>
+      </div>
+      <div class="l-feat-grid">
+        <div class="l-feat">
+          <h3>Con tu marca</h3>
+          <p>Tu logo, tus colores y tus sellos en la tarjeta y en la página de inscripción. El nombre que ve tu cliente es el de tu negocio.</p>
+        </div>
+        <div class="l-feat">
+          <h3>Apple Wallet y Google Wallet</h3>
+          <p>Funciona en iPhone y en Android. Quien no quiera guardarla, la abre desde un enlace.</p>
+        </div>
+        <div class="l-feat">
+          <h3>Sella con la factura</h3>
+          <p>El sello lee el QR de SAT de la factura: toma el monto real, cada factura sella una sola vez y tiene que ser de tu NIT.</p>
+        </div>
+        <div class="l-feat">
+          <h3>Premios a tu manera</h3>
+          <p>Vos decidís cuántos sellos tiene la tarjeta, cuánto hay que comprar para ganar uno y qué se regala.</p>
+        </div>
+        <div class="l-feat">
+          <h3>Regalo de cumpleaños</h3>
+          <p>Tu cliente recibe el aviso en su tarjeta el día de su cumpleaños y lo reclama en el mostrador.</p>
+        </div>
+        <div class="l-feat">
+          <h3>Aviso al pasar cerca</h3>
+          <p>Cuando tu cliente pasa cerca de tu local, su teléfono le muestra la tarjeta. En iPhone, con el texto que vos elijas.</p>
+        </div>
+        <div class="l-feat">
+          <h3>Panel y reportes</h3>
+          <p>Inscritos, compras selladas y premios entregados, por período y por sucursal. Se descarga en Excel.</p>
+        </div>
+        <div class="l-feat">
+          <h3>Sucursales y usuarios sin tope</h3>
+          <p>Cada local con su cartel y su reporte. Cada persona de tu equipo con su propio usuario.</p>
+        </div>
+        <div class="l-feat">
+          <h3>Tus datos son tuyos</h3>
+          <p>La lista de tus miembros se descarga completa en Excel cuando querás.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTES -->
+  <section class="l-cases" id="clientes">
+    <div class="container">
+      <div class="l-head">
+        <div class="eyebrow">Clientes</div>
+        <h2>Dos negocios, dos tarjetas distintas.</h2>
+        <p>Una panadería y un bar. Cada uno con sus reglas, sus premios y su marca.</p>
+      </div>
+
+      <div class="l-case">
+        <div class="l-case-media">
+          <img src="/img/lealtad/julia-club.webp" alt="Página del Club del Ángel de Julia Bakery, con su tarjeta de 10 sellos" loading="lazy" width="780" height="947">
+        </div>
+        <div>
+          <div class="kicker">Julia Bakery · Panadería</div>
+          <h3>Club del Ángel</h3>
+          <p>Un sello por cada compra de Q100. Con diez, un croissant relleno y un americano.</p>
+          <ul class="l-facts">
+            <li>Tarjeta de 10 sellos en Apple Wallet y Google Wallet</li>
+            <li>Se sella desde la misma caja, con Conduit POS</li>
+            <li>Inscripción con QR en el mostrador</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="l-case flip">
+        <div class="l-case-media">
+          <img src="/img/lealtad/rey-tarjeta.webp" alt="Tarjeta de Los Consentidos del Rey, de Rey de Corazones, con el botón de Apple Wallet" loading="lazy" width="780" height="1340">
+        </div>
+        <div>
+          <div class="kicker">Rey de Corazones · Bar</div>
+          <h3>Los Consentidos del Rey</h3>
+          <p>Un sello por cada compra de Q100 o más, premios desde los cinco sellos y regalo de cumpleaños.</p>
+          <ul class="l-facts">
+            <li>Dos locales, cada uno con su cartel y su reporte</li>
+            <li>Usa otro sistema de caja: sella escaneando la factura</li>
+            <li>Tarjeta de 8 sellos con el arte del bar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRECIO -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="pricing-head">
+        <div class="eyebrow">Precio</div>
+        <h2>Un precio. Todo incluido.</h2>
+        <p>Por marca, con todas tus sucursales. El montaje va incluido.</p>
+      </div>
+      <div class="pricing-card">
+        <div class="plan-label">Conduit Lealtad</div>
+        <div class="price">
+          <span class="amount">750</span>
+          <span class="currency">Q / mes</span>
+        </div>
+        <p class="period">IVA incluido · facturado mensual</p>
+        <ul class="features-list">
+          <li>Tarjeta en Apple Wallet y Google Wallet con tu marca</li>
+          <li>Inscripción con QR, sin app</li>
+          <li>Sellado con la factura o con el monto</li>
+          <li>Premios, regalo de cumpleaños y aviso al pasar cerca</li>
+          <li>Panel y reportes en Excel</li>
+          <li>Sucursales y usuarios sin tope</li>
+          <li>Montaje incluido: diseño de la tarjeta y arte del cartel con QR</li>
+          <li>Soporte por WhatsApp, en Guatemala</li>
+        </ul>
+        <a href="#cta" class="btn btn-primary">Empezar prueba de 30 días</a>
+        <p class="small">Los primeros 30 días no se cobran. Te contactamos por WhatsApp para montarlo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="faq-head">
+        <div class="eyebrow">Preguntas</div>
+        <h2>Lo que conviene saber antes.</h2>
+      </div>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>
+            <h3>¿Mis clientes tienen que bajar una app?</h3>
+            <span class="toggle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="answer">
+            No. Escanean un QR, llenan un formulario corto y guardan la tarjeta en la billetera que ya trae su teléfono: Apple Wallet en iPhone, Google Wallet en Android.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <h3>¿Tengo que cambiar mi sistema de caja?</h3>
+            <span class="toggle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="answer">
+            No. Conduit Lealtad funciona aparte de tu caja: el sello se da desde un celular, escaneando la factura que ya emitís. En Julia Bakery, que usa Conduit POS, se sella desde la misma caja.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <h3>¿Y si mi factura no trae código QR?</h3>
+            <span class="toggle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="answer">
+            El cajero digita el monto de la compra y el sello se da igual. Queda registrado quién selló, cuánto y cuándo.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <h3>¿De quién son los datos de mis clientes?</h3>
+            <span class="toggle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="answer">
+            Tuyos. Desde el panel descargás en Excel la lista completa de miembros y todos sus movimientos, cuando querás.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <h3>¿Qué necesitan de mí para montarlo?</h3>
+            <span class="toggle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="answer">
+            Tu logo, tus reglas (cuántos sellos, cuánto hay que comprar, qué se regala) y el NIT con el que facturás. Nosotros diseñamos la tarjeta, la página de inscripción y el arte del cartel con el QR.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <h3>¿Qué pasa cuando termina la prueba?</h3>
+            <span class="toggle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="answer">
+            Al terminar los 30 días empieza el cobro mensual de Q750, IVA incluido. Si no querés seguir, nos avisás antes y no se cobra nada.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section style="padding: 96px 0; background: var(--cream);" id="cta">
+    <div class="cta-final">
+      <div class="cta-final-inner">
+        <h2>Que tu cliente vuelva<br/>con su tarjeta <em>en el teléfono</em>.</h2>
+        <p>Te escribimos por WhatsApp, diseñamos tu tarjeta y te dejamos el cartel listo para el mostrador.</p>
+        <div class="cta-row">
+          <a href="#cta" class="btn btn-primary" data-open-form>Empezar prueba de 30 días</a>
+          <a href="https://wa.me/50252400222" class="btn btn-ghost">Hablar por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE (el mismo del landing) -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="nav-brand">
+            <svg viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+              <path d="M 95.355 25.355 A 50 50 0 1 0 95.355 94.645 L 84.041 83.331 A 34 34 0 1 1 84.041 36.669 Z"/>
+              <rect x="40" y="52" width="80" height="16" rx="2"/>
+            </svg>
+            Conduit
+          </a>
+          <p>
+            POS + FEL + pickup + inventario + comandas para panaderías, cafés y restaurantes
+            en Guatemala. Hecho aquí. Para los que están aquí.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Producto</h4>
+          <ul>
+            <li><a href="/#features">Funcionalidades</a></li>
+            <li><a href="/lealtad">Lealtad</a></li>
+            <li><a href="/lealtad">Lealtad</a></li>
+            <li><a href="/#pricing">Precio</a></li>
+            <li><a href="/#hardware">Hardware compatible</a></li>
+            <li><a href="/#migracion">Migrar tu catálogo</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="/casos/julia-bakery">Caso Julia Bakery</a></li>
+            <li><a href="/#faq">Quiénes somos</a></li>
+            <li><a href="https://wa.me/50252400222">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Soporte</h4>
+          <ul>
+            <li><a href="https://wa.me/50252400222">WhatsApp</a></li>
+            <li><a href="/#faq">Preguntas</a></li>
+            <li><a href="#cta" data-open-form>Empezar prueba</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+          <span>© 2026 Conduit POS · Guatemala City</span>
+          <a href="/privacy" style="color:var(--ink-mute);text-decoration:none;">Privacidad</a>
+          <a href="/terms" style="color:var(--ink-mute);text-decoration:none;">Términos</a>
+        </div>
+        <span class="badge"><span class="dot"></span> Todos los sistemas operando</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FORMULARIO (el mismo del landing, con los textos de la prueba) -->
+  <div class="modal-backdrop" id="modalContacto" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modalTitle">
+      <button class="modal-close" aria-label="Cerrar" data-close-form>×</button>
+
+      <div class="modal-body">
+        <div class="eyebrow">Hablemos</div>
+        <h3 id="modalTitle">Empezar la prueba de 30 días</h3>
+        <p class="modal-sub">Te contactamos por WhatsApp en menos de 24 horas hábiles para montar tu programa. Los primeros 30 días no se cobran.</p>
+
+        <form id="formContacto" novalidate>
+          <!-- Honeypot anti-bot (invisible para humanos) -->
+          <input type="text" name="campo_secreto" class="hp" autocomplete="off" tabindex="-1" aria-hidden="true">
+
+          <div class="form-grid">
+            <label class="form-field">
+              <span>Nombre completo</span>
+              <input type="text" name="nombre" required maxlength="100" placeholder="Carlos Rodríguez">
+            </label>
+            <label class="form-field">
+              <span>Nombre del negocio</span>
+              <input type="text" name="negocio" required maxlength="100" placeholder="Panadería La Aurora">
+            </label>
+            <label class="form-field">
+              <span>Email</span>
+              <input type="email" name="email" required maxlength="200" placeholder="carlos@panaderiaaurora.gt">
+            </label>
+            <label class="form-field">
+              <span>WhatsApp</span>
+              <input type="tel" name="telefono" maxlength="30" placeholder="+502 5555-5555">
+            </label>
+          </div>
+
+          <label class="form-field full">
+            <span>Contanos de tu negocio (opcional)</span>
+            <textarea name="mensaje" maxlength="2000" rows="3" placeholder="Cafetería con un local · Hoy uso tarjeta de cartón · Quiero premiar la décima visita..."></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="formSubmit">
+              <span class="label">Enviar</span>
+              <span class="spinner" hidden>···</span>
+            </button>
+            <p class="form-legal">
+              Al enviar aceptás nuestra <a href="/privacy" target="_blank">Política de Privacidad</a>.
+              No compartimos tus datos con nadie.
+            </p>
+          </div>
+
+          <div class="form-status" hidden></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(31, 20, 17, 0.6);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal {
+      background: var(--cream);
+      border-radius: 24px;
+      max-width: 560px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: slideUp 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      width: 36px; height: 36px;
+      border: none; background: var(--cream-deep);
+      border-radius: 50%; cursor: pointer;
+      font-size: 22px; font-weight: 500;
+      color: var(--ink); line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s;
+    }
+    .modal-close:hover { background: var(--cream-darker); }
+    .modal-body { padding: 40px 36px 36px; }
+    .modal-body h3 {
+      font-family: var(--font-display); font-size: 32px;
+      letter-spacing: -0.02em; color: var(--espresso);
+      margin-bottom: 8px; line-height: 1.1;
+    }
+    .modal-sub { color: var(--ink-soft); font-size: 15px; margin-bottom: 28px; }
+
+    .hp { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+
+    .form-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; margin-bottom: 16px;
+    }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field.full { grid-column: span 2; margin-bottom: 20px; }
+    .form-field span {
+      font-size: 12px; font-weight: 600; color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+    .form-field input, .form-field textarea {
+      padding: 12px 14px; border-radius: 10px;
+      border: 1.5px solid var(--paper-line);
+      background: white; font-size: 14px;
+      font-family: var(--font-body); color: var(--espresso);
+      transition: border-color 0.15s;
+    }
+    .form-field input:focus, .form-field textarea:focus {
+      outline: none; border-color: var(--primary);
+    }
+    .form-field textarea { resize: vertical; min-height: 70px; }
+
+    .form-actions {
+      display: flex; flex-direction: column; gap: 12px;
+      margin-top: 8px;
+    }
+    .form-actions .btn-primary {
+      width: 100%; justify-content: center;
+      padding: 16px; font-size: 15px;
+    }
+    .form-actions .btn-primary[disabled] { opacity: 0.6; cursor: wait; }
+    .form-legal {
+      font-size: 12px; color: var(--ink-mute);
+      text-align: center;
+    }
+    .form-legal a { color: var(--ink-soft); }
+    .form-status {
+      margin-top: 16px; padding: 14px 18px;
+      border-radius: 10px; font-size: 14px; font-weight: 500;
+    }
+    .form-status.ok { background: #DCE9DE; color: #1F5A3A; }
+    .form-status.err { background: #F4D5CC; color: #8A2515; }
+
+    @media (max-width: 600px) {
+      .modal-body { padding: 32px 24px 24px; }
+      .modal-body h3 { font-size: 26px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-field.full { grid-column: span 1; }
+    }
+  </style>
+
+  <script>
+    // Nav scroll-aware
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 24) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    }, { passive: true });
+
+    // Modal contacto: abrir/cerrar
+    const modal = document.getElementById('modalContacto');
+    const form = document.getElementById('formContacto');
+    const status = form.querySelector('.form-status');
+    const submitBtn = document.getElementById('formSubmit');
+
+    function abrirModal() {
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => form.querySelector('[name=nombre]')?.focus(), 100);
+    }
+    function cerrarModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    // Triggers: cualquier link con href="#cta" o data-open-form abre el modal
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[href="#cta"], [href="#"][data-open-form], [data-open-form]');
+      if (trigger) {
+        e.preventDefault();
+        abrirModal();
+        return;
+      }
+      const closer = e.target.closest('[data-close-form]');
+      if (closer || e.target === modal) {
+        cerrarModal();
+      }
+    });
+
+    // Wire up botones que abren el modal
+    document.querySelectorAll('a').forEach(a => {
+      const txt = (a.textContent || '').trim();
+      if (txt === 'Pedir la demo' || txt === 'Pedir una demo' || txt === 'Pedir demo' || txt === 'Pedir demostración') {
+        a.setAttribute('data-open-form', '');
+      }
+    });
+
+    // ESC cierra
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) cerrarModal();
+    });
+
+    // Submit
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const data = Object.fromEntries(fd.entries());
+      data.fuente = 'lealtad-conduitgt.net';
+
+      submitBtn.disabled = true;
+      submitBtn.querySelector('.label').hidden = true;
+      submitBtn.querySelector('.spinner').hidden = false;
+      status.hidden = true;
+
+      try {
+        const r = await fetch('/api/contacto', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const j = await r.json();
+        if (r.ok && j.ok) {
+          status.className = 'form-status ok';
+          status.textContent = '✓ Recibido. Te contactamos en menos de 24 horas hábiles.';
+          status.hidden = false;
+          form.reset();
+          setTimeout(cerrarModal, 3500);
+        } else {
+          status.className = 'form-status err';
+          status.textContent = j.error || 'Hubo un problema. Intentá de nuevo o escribinos por WhatsApp.';
+          status.hidden = false;
+        }
+      } catch (err) {
+        status.className = 'form-status err';
+        status.textContent = 'No pudimos enviar. Verificá tu conexión o escribinos por WhatsApp.';
+        status.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.querySelector('.label').hidden = false;
+        submitBtn.querySelector('.spinner').hidden = true;
+      }
+    });
+  </script>
+
+  <!-- Vercel Web Analytics (anónimo, sin cookies) -->
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+
+</body>
+</html>
