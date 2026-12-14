@@ -1876,6 +1876,7 @@
           status.className = 'form-status ok';
           status.textContent = '✓ Recibido. Te contactamos en menos de 24 horas hábiles.';
           status.hidden = false;
+          if (window.registrarEvento) window.registrarEvento('Enviar formulario');
           form.reset();
           setTimeout(cerrarModal, 3500);
         } else {
@@ -1893,6 +1894,66 @@
         submitBtn.querySelector('.spinner').hidden = true;
       }
     });
+  </script>
+
+  <!-- Eventos propios de Web Analytics: clics principales y llegada a secciones -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+
+    window.registrarEvento = function (nombre, datos) {
+      try { window.va('event', datos ? { name: nombre, data: datos } : { name: nombre }); } catch (_) {}
+    };
+
+    // Dónde está el botón: menú, inicio, precios, cierre o pie
+    function ubicacionDe(el) {
+      if (el.closest('header')) return el.classList.contains('nav-movil') ? 'menu-movil' : 'menu';
+      if (el.closest('.l-hero')) return 'inicio';
+      if (el.closest('#pricing')) return 'precios';
+      if (el.closest('#cta')) return 'cierre';
+      if (el.closest('footer')) return 'pie';
+      return 'otra';
+    }
+
+    // Fase de captura: corre antes que el manejador que abre el formulario
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      const ubicacion = ubicacionDe(a);
+
+      if (href.includes('app.recurrente.com')) {
+        registrarEvento('Empezar prueba', { ubicacion });
+      } else if (href.startsWith('https://wa.me/')) {
+        registrarEvento('WhatsApp', { ubicacion });
+      } else if (href === '#cta' || a.hasAttribute('data-open-form')) {
+        registrarEvento('Abrir formulario', { ubicacion });
+      } else if (href === '#how' && ubicacion === 'inicio') {
+        registrarEvento('Ver cómo funciona');
+      } else if (href.startsWith('/casos/')) {
+        registrarEvento('Ver caso', { caso: href.slice('/casos/'.length) });
+      }
+    }, true);
+
+    // Secciones vistas (una vez por visita)
+    if ('IntersectionObserver' in window) {
+      const secciones = [
+        ['pricing', 'Vio precios'],
+        ['cta', 'Llegó al final'],
+      ];
+      const observador = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => {
+          if (!entrada.isIntersecting) return;
+          registrarEvento(entrada.target.dataset.eventoVista);
+          observador.unobserve(entrada.target);
+        });
+      }, { threshold: 0.2 });
+      secciones.forEach(([id, nombre]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.dataset.eventoVista = nombre;
+        observador.observe(el);
+      });
+    }
   </script>
 
   <!-- Vercel Web Analytics (anónimo, sin cookies) -->
