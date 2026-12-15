@@ -1237,6 +1237,22 @@
     }
 
 
+    /* Video de la demo en "Cómo funciona" */
+    .l-how-intro {
+      display: grid; grid-template-columns: 1fr 300px; gap: 56px;
+      align-items: center; margin-bottom: 56px;
+    }
+    .l-how-intro .l-head { margin-bottom: 0; }
+    .l-video { margin: 0; }
+    .l-video video {
+      display: block; width: 100%; height: auto; aspect-ratio: 9 / 16;
+      border-radius: 28px; background: var(--cream-deep);
+      border: 1px solid var(--paper-line); box-shadow: var(--shadow-lg);
+    }
+    .l-video figcaption {
+      margin-top: 12px; font-size: 13px; color: var(--ink-mute); text-align: center;
+    }
+
     /* WhatsApp a la vista: junto a los botones del inicio y flotante */
     .btn-wa {
       background: #fff; color: var(--espresso);
@@ -1276,6 +1292,8 @@
       .l-phone.back { top: 54px; right: 10px; }
       .l-pain, .l-how, .l-features, .l-cases { padding: 80px 0; }
       .l-pain-grid, .l-steps, .l-feat-grid { grid-template-columns: 1fr; }
+      .l-how-intro { grid-template-columns: 1fr; gap: 32px; }
+      .l-video { width: 100%; max-width: 300px; margin: 0 auto; }
       .l-step .stage { height: 380px; }
       .l-case { grid-template-columns: 1fr; gap: 32px; padding: 28px; border-radius: 24px; }
       .l-case.flip .l-case-media { order: 0; }
@@ -1370,10 +1388,19 @@
   <!-- CÓMO FUNCIONA -->
   <section class="l-how" id="how">
     <div class="container">
-      <div class="l-head">
-        <div class="eyebrow">Cómo funciona</div>
-        <h2>Tres pasos. Ninguno es bajar una app.</h2>
-        <p>Las pantallas son las de los programas que ya están funcionando.</p>
+      <div class="l-how-intro">
+        <div class="l-head">
+          <div class="eyebrow">Cómo funciona</div>
+          <h2>Tres pasos. Ninguno es bajar una app.</h2>
+          <p>Las pantallas son las de los programas que ya están funcionando.</p>
+        </div>
+        <figure class="l-video">
+          <video id="video-como-funciona" muted loop playsinline controls preload="none"
+                 poster="/video/lealtad-asi-funciona.jpg" width="720" height="1280">
+            <source src="/video/lealtad-asi-funciona.mp4" type="video/mp4">
+          </video>
+          <figcaption>Grabado en la app real. Café Aurora es un negocio de ejemplo.</figcaption>
+        </figure>
       </div>
       <div class="l-steps">
         <div class="l-step">
@@ -1998,6 +2025,31 @@
         observador.observe(el);
       });
     }
+  </script>
+
+  <!-- Video de "Cómo funciona": carga y se reproduce sin sonido al entrar en pantalla -->
+  <script>
+    (function () {
+      const video = document.getElementById('video-como-funciona');
+      if (!video) return;
+      let contado = false, conSonido = false;
+      video.addEventListener('play', () => {
+        if (contado) return;
+        contado = true;
+        if (window.registrarEvento) window.registrarEvento('Video cómo funciona');
+      });
+      video.addEventListener('volumechange', () => {
+        if (conSonido || video.muted || video.volume === 0) return;
+        conSonido = true;
+        if (window.registrarEvento) window.registrarEvento('Video con sonido');
+      });
+      const reducir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducir || !('IntersectionObserver' in window)) return;
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { video.play().catch(() => {}); }
+        else if (!video.paused) { video.pause(); }
+      }, { threshold: 0.5 }).observe(video);
+    })();
   </script>
 
   <!-- Vercel Web Analytics (anónimo, sin cookies) -->
